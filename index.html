@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Nakul Kashyap | Portfolio</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+    <style>
+        :root {
+            --bg1: #020617;
+            --bg2: #0f172a;
+            --accent: #38bdf8;
+            --accent-soft: rgba(56, 189, 248, 0.12);
+            --accent-strong: #22c55e;
+            --text-main: #e5e7eb;
+            --text-muted: #9ca3af;
+            --card-bg: rgba(15, 23, 42, 0.96);
+            --border-soft: rgba(148, 163, 184, 0.35);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            background:
+                radial-gradient(circle at top left, #1d4ed8 0, transparent 55%),
+                radial-gradient(circle at bottom right, #14b8a6 0, transparent 55%),
+                radial-gradient(circle at top right, #0f172a 0, #020617 60%);
+            font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            color: var(--text-main);
+        }
+
+        .container {
+            max-width: 980px;
+            width: 100%;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 24px;
+            border: 1px solid var(--border-soft);
+            padding: 26px 30px;
+            box-shadow: 0 22px 60px rgba(0,0,0,0.65);
+            display: grid;
+            grid-template-columns: minmax(0, 2.2fr) minmax(0, 3fr);
+            gap: 30px;
+            backdrop-filter: blur(26px);
+        }
+
+        @media (max-width: 760px) {
+            body { padding: 12px; }
+            .card {
+                grid-template-columns: 1fr;
+                padding: 20px 18px;
+            }
+        }
+
+        .profile {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .badge-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        .badge {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+            background: var(--accent-soft);
+            border-radius: 999px;
+            padding: 4px 10px;
+            border: 1px solid rgba(56,189,248,0.6);
+            color: var(--accent);
+        }
+
+        .avatar-row {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        /* ==== AVATAR STYLES (only here) ==== */
+        .avatar {
+            width: 90px;
+            height: 90px;
+            border-radius: 24px;
+            background: conic-gradient(from 180deg, #22c55e, #38bdf8, #6366f1, #22c55e);
+            padding: 2px;
+            flex-shrink: 0;
+        }
+
+        .avatar-inner {
+            width: 100%;
+            height: 100%;
+            border-radius: 22px;
+            overflow: hidden;
+            background: #020617;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .avatar-inner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        /* ===================================== */
+
+        h1 {
+            font-size: 26px;
+            font-weight: 600;
+        }
+
+        .title {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .about {
+            font-size: 13px;
+            line-height: 1.7;
+            color: var(--text-main);
+        }
+
+        .pill-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 6px;
+        }
+
+        .pill {
+            font-size: 11px;
+            padding: 4px 9px;
+            border-radius: 999px;
+            background: rgba(15,23,42,0.95);
+            border: 1px solid rgba(148,163,184,0.6);
+            color: var(--text-muted);
+        }
+
+        .links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .btn {
+            font-size: 13px;
+            padding: 7px 14px;
+            border-radius: 999px;
+            border: 1px solid rgba(148,163,184,0.6);
+            background: rgba(15,23,42,0.98);
+            color: var(--text-main);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: 0.18s ease transform, 0.18s ease box-shadow, 0.18s ease background,
+                0.18s ease border-color;
+        }
+
+        .btn span.icon {
+            font-size: 14px;
+        }
+
+        .btn.primary {
+            border-color: rgba(56,189,248,0.9);
+            background: var(--accent-soft);
+        }
+
+        .btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+            background: #0b1120;
+            border-color: var(--accent);
+        }
+
+        .right {
+            font-size: 13px;
+        }
+
+        .section {
+            margin-bottom: 16px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(31,41,55,0.9);
+        }
+
+        .section:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .section-title {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.18em;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+
+        .section p {
+            line-height: 1.6;
+            color: var(--text-main);
+            margin-bottom: 4px;
+        }
+
+        .section ul {
+            margin: 4px 0 6px 18px;
+        }
+
+        .section li {
+            margin-bottom: 4px;
+            color: var(--text-main);
+        }
+
+        .highlight {
+            color: var(--accent-strong);
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 16px;
+            margin-top: 6px;
+        }
+        .timeline::before {
+            content: "";
+            position: absolute;
+            left: 4px;
+            top: 0;
+            bottom: 0;
+            width: 1px;
+            background: rgba(148,163,184,0.5);
+        }
+        .tl-item {
+            position: relative;
+            margin-bottom: 8px;
+            padding-left: 10px;
+        }
+        .tl-item::before {
+            content: "";
+            position: absolute;
+            left: -4px;
+            top: 5px;
+            width: 7px;
+            height: 7px;
+            border-radius: 999px;
+            background: var(--accent);
+        }
+        .tl-label {
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+        .tl-text {
+            font-size: 13px;
+        }
+
+        .project-card {
+            margin-top: 6px;
+            padding: 8px 10px;
+            border-radius: 10px;
+            background: rgba(15,23,42,0.9);
+            border: 1px solid rgba(56,189,248,0.35);
+        }
+
+        .project-title {
+            font-weight: 500;
+            margin-bottom: 2px;
+        }
+
+        .project-meta {
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-bottom: 3px;
+        }
+
+        .footer-note {
+            margin-top: 6px;
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <!-- LEFT: Profile -->
+            <div class="profile">
+                <div class="badge-row">
+                    <div class="badge">Student • Developer in progress</div>
+                    <div>Based in India</div>
+                </div>
+
+                <div class="avatar-row">
+                    <div class="avatar">
+                        <div class="avatar-inner">
+                            <!-- yahan tumhari photo ka naam daalo -->
+                            <img src="nakul.jpg" alt="Nakul Kashyap">
+                        </div>
+                    </div>
+                    <div>
+                        <h1>Nakul Kashyap</h1>
+                        <div class="title">Python • Web • IoT (Smart Dustbin &amp; small projects)</div>
+                    </div>
+                </div>
+
+                <p class="about">
+                    I'm a college student who likes learning by building things.
+                    Recently I created an <span class="highlight">IoT-style Smart Dustbin dashboard</span>
+                    using Python, Flask and a live simulator. I'm slowly improving my skills in
+                    clean code and good UI.
+                </p>
+
+                <div class="pill-row">
+                    <span class="pill">Python</span>
+                    <span class="pill">Flask (basic)</span>
+                    <span class="pill">HTML &amp; CSS</span>
+                    <span class="pill">IoT concepts</span>
+                    <span class="pill">Problem solving</span>
+                </div>
+
+                <div class="links">
+                    <a class="btn primary" href="mailto:nakulkashyap244@gmail.com">
+                        <span class="icon">✉️</span> Contact
+                    </a>
+                    <a class="btn" href="#" target="_blank">
+                        <span class="icon">🐙</span> GitHub
+                    </a>
+                    <a class="btn" href="#" target="_blank">
+                        <span class="icon">in</span> LinkedIn
+                    </a>
+                </div>
+            </div>
+
+            <!-- RIGHT: Details -->
+            <div class="right">
+                <div class="section">
+                    <div class="section-title">About</div>
+                    <p>
+                        I enjoy understanding how things work end-to-end – from
+                        backend logic to the final user interface. My current focus is
+                        on <span class="highlight">Python scripting, simple APIs and front‑end layouts</span>.
+                    </p>
+                </div>
+
+                <div class="section">
+                    <div class="section-title">Current project</div>
+                    <div class="project-card">
+                        <div class="project-title">IoT Smart Dustbin (Simulation)</div>
+                        <div class="project-meta">Python, Flask, HTML/CSS, JavaScript</div>
+                        <p>
+                            Built a small system where a simulated dustbin sends its
+                            fill level to a Flask server using HTTP + JSON. The web dashboard
+                            shows a live progress bar with status colours and a full‑bin alert.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="section-title">What I know</div>
+                    <ul>
+                        <li>Writing basic Python scripts and Flask routes</li>
+                        <li>Creating clean single‑page websites with HTML &amp; CSS</li>
+                        <li>Using JSON APIs to send data between “device” and server</li>
+                    </ul>
+                </div>
+
+                <div class="section">
+                    <div class="section-title">Learning path</div>
+                    <div class="timeline">
+                        <div class="tl-item">
+                            <div class="tl-label">Now</div>
+                            <div class="tl-text">Practising Python &amp; Flask through small projects.</div>
+                        </div>
+                        <div class="tl-item">
+                            <div class="tl-label">Next 6 months</div>
+                            <div class="tl-text">Learn JavaScript properly and build interactive UIs.</div>
+                        </div>
+                        <div class="tl-item">
+                            <div class="tl-label">1 year</div>
+                            <div class="tl-text">Create more IoT + web projects and put them on GitHub.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="section-title">Contact</div>
+                    <p>Email: <span class="highlight">nakulkashyap244@gmail.com</span></p>
+                    <p class="footer-note">Open to internships, project collaborations and learning opportunities.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
